@@ -42,7 +42,12 @@ def stream_answer(model, prompt, image_bytes):
     """Ask the model about the image and yield the answer piece by piece."""
     stream = ollama.chat(
         model=model,
-        messages=[{"role": "user", "content": prompt, "images": [image_bytes]}],
+        messages=[
+            # System message: rules for every answer. Stops chat-style endings like
+            # "Would you like more detail?" since this app has no follow-up box.
+            {"role": "system", "content": "Answer directly. Do not ask follow-up questions or offer further help."},
+            {"role": "user", "content": prompt, "images": [image_bytes]},
+        ],
         stream=True,
     )
     for chunk in stream:
