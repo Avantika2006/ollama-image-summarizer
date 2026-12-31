@@ -89,7 +89,12 @@ st.image(preview, caption=f"{uploaded.name} (sent at {preview.width}×{preview.h
 if st.button("Generate", type="primary"):
     try:
         with st.spinner("Thinking... (the first run loads the model and can take a while)"):
-            st.write_stream(stream_answer(model, PROMPTS[style], image_bytes))
+            # Not st.write_stream: it imports pandas, which Windows Smart App Control can block.
+            placeholder = st.empty()
+            answer = ""
+            for piece in stream_answer(model, PROMPTS[style], image_bytes):
+                answer += piece
+                placeholder.markdown(answer)
     except ConnectionError:
         st.error("Lost connection to Ollama. Is it still running?")
     except ollama.ResponseError as e:

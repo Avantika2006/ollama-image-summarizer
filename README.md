@@ -34,7 +34,7 @@ Upload an image and get a short summary, a detailed description, or key points, 
 2. **Upload:** you upload a PNG, JPG, JPEG or WEBP file. Pillow opens it, which also checks that it's a real image.
 3. **Resize:** if the longest side is over 1024 px, the image is shrunk (keeping its proportions) and converted to JPEG. Smaller images are faster for the model to process and use less memory.
 4. **Prompt:** each output style is just a different text instruction, for example *"Summarize this image in 2-3 sentences."* The image and the instruction are sent together with `ollama.chat()`.
-5. **Stream:** with `stream=True`, Ollama sends the answer back a few words at a time, and `st.write_stream()` shows each piece as it arrives.
+5. **Stream:** with `stream=True`, Ollama sends the answer back a few words at a time, and the app adds each piece to the page as it arrives.
 
 ```
 Browser (Streamlit UI) ──image + prompt──> app.py ──> Ollama server (localhost:11434) ──> gemma3:4b
